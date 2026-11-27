@@ -1,0 +1,91 @@
+# Codemagic – build app CodePlus Sách cho Android (Google Play) và iOS (App Store) trên máy Mac của Codemagic.
+# Biến/khoá cần khai báo trong Codemagic (xem README.md):
+#   Android : Code signing identities → Android keystores, reference "codeplus_keystore"
+#   Google Play: nhóm biến "google_play" chứa GCLOUD_SERVICE_ACCOUNT_CREDENTIALS
+#   iOS     : Teams → Integrations → App Store Connect API key, tên "codeplus_asc"
+
+definitions:
+  prepare: &prepare
+    - name: Tạo thư mục android/ios
+      script: |
+        flutter create --org vn.codeplus --project-name codeplus_sach --platforms=android,ios .
+        python3 tool/patch_platform.py
+    - name: Tải thư viện + icon
+      script: |
+        flutter pub get
+        dart run flutter_launcher_icons
+    - name: Kiểm tra code
+      script: |
+        flutter analyze --no-fatal-infos --no-fatal-warnings
+
+workflows:
+  android:
+    name: Android – Google Play
+    max_build_duration: 60
+    instance_type: mac_mini_m2
+    environment:
+      flutter: stable
+      android_signing:
+        - codeplus_keystore
+      groups:
+        - google_play
+    scripts:
+      - *prepare
+      - name: Build AAB
+        script: |
+          flutter build appbundle --release \
+            --build-name=$(grep '^version:' pubspec.yaml | sed 's/version: //; s/+.*//') \
+            --build-number=$(($(date +%s) / 60 - 29000000))
+    artifacts:
+      - build/app/outputs/bundle/release/*.aab
+      - build/app/outputs/mapping/release/mapping.txt
+    publishing:
+      google_play:
+        credentials: $GCLOUD_SERVICE_ACCOUNT_CREDENTIALS
+        track: internal
+        submit_as_draft: true
+
+  android-apk:
+    name: Android – APK cài thử
+    max_build_duration: 45
+    instance_type: mac_mini_m2
+    environment:
+      flutter: stable
+    scripts:
+      - *prepare
+      - name: Build APK
+        script: flutter build apk --release
+    artifacts:
+      - build/app/outputs/flutter-apk/app-release.apk
+
+  ios:
+    name: iOS – App Store / TestFlight
+    max_build_duration: 60
+    instance_type: mac_mini_m2
+    integrations:
+      app_store_connect: codeplus_asc
+    environment:
+      flutter: stable
+      xcode: latest
+      cocoapods: default
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: vn.codeplus.sach
+    scripts:
+      - *prepare
+      - name: Cài pods + gắn profile ký
+        script: |
+          cd ios && pod install --repo-update && cd ..
+          xcode-project use-profiles
+      - name: Build IPA
+        script: |
+          flutter build ipa --release \
+            --build-name=$(grep '^version:' pubspec.yaml | sed 's/version: //; s/+.*//') \
+            --build-number=$(($(date +%s) / 60 - 29000000)) \
+            --export-options-plist=/Users/builder/export_options.plist
+    artifacts:
+      - build/ios/ipa/*.ipa
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true

@@ -1,0 +1,49 @@
+# Tự build file APK Android mỗi khi đẩy code lên GitHub (hoặc bấm Run workflow ở tab Actions).
+name: Build APK Android
+on:
+  push:
+    branches: [sach-app]
+  workflow_dispatch:
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Tạo thư mục android
+        run: |
+          flutter create --org vn.codeplus --project-name codeplus_sach --platforms=android .
+          python3 tool/patch_platform.py
+      - name: Thư viện + icon
+        run: |
+          flutter pub get
+          dart run flutter_launcher_icons
+      - name: Kiểm tra code
+        run: flutter analyze --no-fatal-infos --no-fatal-warnings
+      - name: Build APK
+        run: flutter build apk --release
+      - name: Đổi tên file
+        run: cp build/app/outputs/flutter-apk/app-release.apk CodePlusSach-${{ github.run_number }}.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CodePlusSach-APK-${{ github.run_number }}
+          path: CodePlusSach-*.apk
+      - name: Đăng bản tải về (Releases)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: apk-${{ github.run_number }}
+          name: CodePlus Sách APK ${{ github.run_number }}
+          files: CodePlusSach-*.apk
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
