@@ -1,0 +1,8 @@
+.build/
+build/
+*.xcodeproj/
+mo_hinh/
+am_thanh_thu/
+Payload/
+*.ipa
+.DS_Store

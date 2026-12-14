@@ -1,0 +1,511 @@
+CHU	a	a
+CHU	b	bê
+CHU	c	xê
+CHU	d	đê
+CHU	đ	đê
+CHU	e	e
+CHU	ê	ê
+CHU	f	ép
+CHU	g	gờ
+CHU	h	hát
+CHU	i	i
+CHU	j	giây
+CHU	k	ca
+CHU	l	lờ
+CHU	m	mờ
+CHU	n	nờ
+CHU	o	ô
+CHU	ô	ô
+CHU	ơ	ơ
+CHU	p	phê
+CHU	q	qui
+CHU	r	rờ
+CHU	s	ét
+CHU	t	tê
+CHU	u	u
+CHU	ư	ư
+CHU	v	vê
+CHU	w	vê kép
+CHU	x	ích
+CHU	y	y
+CHU	z	dét
+EXPAND	CĐV	cổ động viên
+EXPAND	HĐND	hội đồng nhân dân
+EXPAND	HĐQT	hội đồng quản trị
+EXPAND	TAND	tòa án nhân dân
+EXPAND	BHXH	bảo hiểm xã hội
+EXPAND	BHTN	bảo hiểm thất nghiệp
+EXPAND	TP.HCM	thành phố hồ chí minh
+EXPAND	VN	việt nam
+EXPAND	UBND	uỷ ban nhân dân
+EXPAND	TP	thành phố
+EXPAND	HCM	hồ chí minh
+EXPAND	HN	hà nội
+EXPAND	BTC	ban tổ chức
+EXPAND	CLB	câu lạc bộ
+EXPAND	HTX	hợp tác xã
+EXPAND	NXB	nhà xuất bản
+EXPAND	TW	trung ương
+EXPAND	CSGT	cảnh sát giao thông
+EXPAND	LHQ	liên hợp quốc
+EXPAND	THCS	trung học cơ sở
+EXPAND	THPT	trung học phổ thông
+EXPAND	ĐH	đại học
+EXPAND	HLV	huấn luyện viên
+EXPAND	GS	giáo sư
+EXPAND	TS	tiến sĩ
+EXPAND	TNHH	trách nhiệm hữu hạn
+EXPAND	VĐV	vận động viên
+EXPAND	TPHCM	thành phố hồ chí minh
+EXPAND	PGS	phó giáo sư
+EXPAND	SP500	ét pê năm trăm
+EXPAND	PGS.TS	phó giáo sư tiến sĩ
+EXPAND	GS.TS	giáo sư tiến sĩ
+EXPAND	ThS	thạc sĩ
+EXPAND	Th.S	thạc sĩ
+EXPAND	BS	bác sĩ
+EXPAND	KS	kỹ sư
+EXPAND	UAE	u a e
+EXPAND	CUDA	cu đa
+EXPAND	QĐND	quân đội nhân dân
+EXPAND	CAND	công an nhân dân
+EXPAND	BCH	ban chấp hành
+EXPAND	TBT	tổng bí thư
+EXPAND	ĐHQG	đại học quốc gia
+EXPAND	KCN	khu công nghiệp
+EXPAND	GTVT	giao thông vận tải
+EXPAND	TDTT	thể dục thể thao
+EXPAND	BĐBP	bộ đội biên phòng
+EXPAND	KHCN	khoa học công nghệ
+EXPAND	BV	bệnh viện
+EXPAND	BQP	bộ quốc phòng
+EXPAND	GPLX	giấy phép lái xe
+EXPAND	CMND	chứng minh nhân dân
+EXPAND	CCCD	căn cước công dân
+EXPAND	PCCC	phòng cháy chữa cháy
+EXPAND	ATGT	an toàn giao thông
+EXPAND	TNGT	tai nạn giao thông
+EXPAND	BHYT	bảo hiểm y tế
+EXPAND	ATTP	an toàn thực phẩm
+EXPAND	ĐKKD	đăng ký kinh doanh
+EXPAND	MST	mã số thuế
+EXPAND	TN-MT	tài nguyên môi trường
+EXPAND	TNMT	tài nguyên môi trường
+EXPAND	GD-ĐT	giáo dục đào tạo
+EXPAND	GDĐT	giáo dục đào tạo
+EXPAND	KH-CN	khoa học công nghệ
+EXPAND	LĐ-TB-XH	lao động thương binh xã hội
+EXPAND	LĐTBXH	lao động thương binh xã hội
+EXPAND	NN-PTNT	nông nghiệp phát triển nông thôn
+EXPAND	NNPTNT	nông nghiệp phát triển nông thôn
+EXPAND	VH-TT-DL	văn hóa thể thao du lịch
+EXPAND	VHTTDL	văn hóa thể thao du lịch
+EXPAND	TT-TT	thông tin truyền thông
+EXPAND	TTTT	thông tin truyền thông
+EXPAND	ĐBSCL	đồng bằng sông cửu long
+EXPAND	MTTQ	mặt trận tổ quốc
+EXPAND	ĐBQH	đại biểu quốc hội
+EXPAND	VKS	viện kiểm sát
+EXPAND	HS-SV	học sinh sinh viên
+EXPAND	HSSV	học sinh sinh viên
+EXPAND	SV	sinh viên
+EXPAND	GV	giáo viên
+EXPAND	CBCNV	cán bộ công nhân viên
+EXPAND	CP	cổ phần
+EXPAND	NĐ-CP	nờ đê xê phê
+EXPAND	TT-BTC	tê tê bê tê xê
+EXPAND	QĐ-TTg	qui đê tê tê giê
+EXPAND	VKSND	viện kiểm sát nhân dân
+EXPAND	GPMB	giải phóng mặt bằng
+EXPAND	NSNN	ngân sách nhà nước
+EXPAND	XKLĐ	xuất khẩu lao động
+EXPAND	UBMTTQ	uỷ ban mặt trận tổ quốc
+EXPAND	HĐLĐ	hợp đồng lao động
+EXPAND	CNTT	công nghệ thông tin
+EXPAND	TMĐT	thương mại điện tử
+EXPAND	TNDN	thu nhập doanh nghiệp
+EXPAND	TNCN	thu nhập cá nhân
+EXPAND	GTGT	giá trị gia tăng
+EXPAND	BCTC	báo cáo tài chính
+EXPAND	ĐHĐCĐ	đại hội đồng cổ đông
+EXPAND	TGĐ	tổng giám đốc
+EXPAND	PTGĐ	phó tổng giám đốc
+EXPAND	Cty	công ty
+EXPAND	CTY	công ty
+EXPAND	TNHH MTV	trách nhiệm hữu hạn một thành viên
+EXPAND	GD&ĐT	giáo dục đào tạo
+EXPAND	TN&MT	tài nguyên môi trường
+EXPAND	KH&CN	khoa học công nghệ
+EXPAND	LĐ-TB&XH	lao động thương binh xã hội
+EXPAND	KH&ĐT	kế hoạch đầu tư
+EXPAND	KHĐT	kế hoạch đầu tư
+EXPAND	TT&TT	thông tin truyền thông
+EXPAND	TTTT	thông tin truyền thông
+EXPAND	VH-TT&DL	văn hóa thể thao du lịch
+EXPAND	VHTTDL	văn hóa thể thao du lịch
+EXPAND	CT&XH	chính trị xã hội
+EXPAND	PT-TH	phát thanh truyền hình
+EXPAND	PTTH	phát thanh truyền hình
+EXPAND	TT-BYT	tê tê bê y tê
+EXPAND	CT-TTg	xê tê tê tê giê
+EXPAND	UBND-VP	uỷ ban nhân dân vê phê
+EXPAND	QH11	quốc hội mười một
+EXPAND	QH12	quốc hội mười hai
+EXPAND	QH13	quốc hội mười ba
+EXPAND	QH14	quốc hội mười bốn
+EXPAND	QH15	quốc hội mười lăm
+EXPAND	QH16	quốc hội mười sáu
+FIXED	JSON	<en>j</en> son
+FIXED	VRAM	<en>v</en> ram
+FIXED	arXiv	arxiv
+FIXED	SaaS	saas
+FIXED	ASIAD	a si át
+FIXED	SEA Games	sea games
+FIXED	NVIDIA	<en>n v d a</en>
+FIXED	VN-Index	<en>v n</en> index
+FIXED	MS DOS	<en>m s</en> dos
+FIXED	MS-DOS	<en>m s</en> dos
+FIXED	B2B	<en>b</en> two <en>b</en>
+FIXED	MI5	<en>m i</en> five
+FIXED	MI6	<en>m i</en> six
+FIXED	2FA	two <en>f a</en>
+FIXED	TX-0	<en>t x</en> zero
+FIXED	IPv6	<en>i p v</en> sáu
+FIXED	IPv4	<en>i p v</en> bốn
+FIXED	Washington D.C	washington <en>d c</en>
+FIXED	Washington DC	washington <en>d c</en>
+FIXED	KI	ca i
+WORDEN	UNESCO	
+WORDEN	NASA	
+WORDEN	NATO	
+WORDEN	ASEAN	
+WORDEN	OPEC	
+WORDEN	SARS	
+WORDEN	FIFA	
+WORDEN	UNIC	
+WORDEN	RAM	
+WORDEN	COVID	
+WORDEN	IELTS	
+WORDEN	STEM	
+WORDEN	ROM	
+WORDEN	ISO	
+WORDEN	SEA	
+WORDEN	UEFA	
+WORDEN	EURO	
+WORDEN	VAR	
+WORDEN	INTERPOL	
+WORDEN	UNICEF	
+WORDEN	TOEFL	
+WORDEN	TOEIC	
+WORDEN	PISA	
+WORDEN	STEAM	
+WORDEN	SAT	
+WORDEN	GMAT	
+WORDEN	EBITDA	
+WORDEN	AIDS	
+WORDEN	MERS	
+WORDEN	ECMO	
+WORDEN	LASIK	
+WORDEN	FED	
+WORDEN	NASDAQ	
+WORDEN	UPCOM	
+WORDEN	FOMO	
+WORDEN	YOLO	
+WORDEN	ASAP	
+WORDEN	RADAR	
+WORDEN	LASER	
+WORDEN	LIDAR	
+WORDEN	SONAR	
+WORDEN	SCUBA	
+WORDEN	GIF	
+WORDEN	JPEG	
+WORDEN	UNIX	
+WORDEN	WIFI	
+WORDEN	SIM	
+WORDEN	LED	
+WORDEN	VIP	
+WORDEN	SPA	
+WORDEN	GYM	
+WORDEN	POS	
+WORDEN	SWAT	
+WORDEN	SEAL	
+WORDEN	WASP	
+WORDEN	COBOL	
+WORDEN	BASIC	
+WORDEN	OLED	
+WORDEN	COVAX	
+WORDEN	BRICS	
+WORDEN	APEC	
+WORDEN	VUCA	
+WORDEN	PERMA	
+WORDEN	DINK	
+WORDEN	MENA	
+WORDEN	EPIC	
+WORDEN	OASIS	
+WORDEN	BASE	
+WORDEN	DART	
+WORDEN	IDEA	
+WORDEN	CHAOS	
+WORDEN	SMART	
+WORDEN	FANG	
+WORDEN	BLEU	
+WORDEN	REST	
+WORDEN	ERROR	
+WORDEN	SOTA	
+WORDEN	BERT	
+WORDEN	RAG	
+WORDEN	ONNX	
+WORDEN	ReLU	
+WORDEN	ELO	
+WORDEN	CAPTCHA	
+WORDEN	ELISA	
+WORDEN	SCADA	
+WORDEN	MOSFET	
+WORDEN	NEET	
+WORDEN	REIT	
+WORDEN	EBIT	
+WORDEN	GINI	
+WORDEN	NSAID	
+WORDEN	PET	
+WORDEN	SELECT	
+WORDEN	FROM	
+WORDEN	WHERE	
+WORDEN	ORDER	
+WORDEN	BY	
+WORDEN	LIMIT	
+WORDEN	OFFSET	
+WORDEN	GROUP	
+WORDEN	HAVING	
+WORDEN	JOIN	
+WORDEN	LEFT	
+WORDEN	RIGHT	
+WORDEN	INNER	
+WORDEN	OUTER	
+WORDEN	ON	
+WORDEN	AS	
+WORDEN	AND	
+WORDEN	OR	
+WORDEN	NOT	
+WORDEN	IN	
+WORDEN	BETWEEN	
+WORDEN	LIKE	
+WORDEN	IS	
+WORDEN	NULL	
+WORDEN	TRUE	
+WORDEN	FALSE	
+WORDEN	CASE	
+WORDEN	WHEN	
+WORDEN	THEN	
+WORDEN	ELSE	
+WORDEN	END	
+WORDEN	UNION	
+WORDEN	INTERSECT	
+WORDEN	EXCEPT	
+WORDEN	DESC	
+LETEN	IT	
+LETEN	US	
+LETEN	UK	
+LETEN	AI	
+LETEN	ID	
+LETEN	IP	
+LETEN	PC	
+LETEN	TV	
+LETEN	CD	
+LETEN	DVD	
+LETEN	CI	
+LETEN	USB	
+LETEN	GPS	
+LETEN	SUV	
+LETEN	CEO	
+LETEN	CFO	
+LETEN	CTO	
+LETEN	GDP	
+LETEN	FBI	
+LETEN	CIA	
+LETEN	NBA	
+LETEN	DJ	
+LETEN	IQ	
+LETEN	EQ	
+LETEN	MV	
+LETEN	EP	
+LETEN	SEO	
+LETEN	AM	
+LETEN	PM	
+LETEN	NY	
+LETEN	HP	
+LETEN	MIT	
+LETEN	UCLA	
+LETEN	NYU	
+LETEN	USC	
+LETEN	RMIT	
+LETEN	NUS	
+LETEN	NTU	
+LETEN	ANU	
+LETEN	LSE	
+LETEN	UN	
+LETEN	IMF	
+LETEN	WB	
+LETEN	ADB	
+LETEN	OECD	
+LETEN	UNDP	
+LETEN	UNHCR	
+LETEN	ILO	
+LETEN	IAEA	
+LETEN	IBM	
+LETEN	BMW	
+LETEN	LG	
+LETEN	MSI	
+LETEN	AMD	
+LETEN	TSMC	
+LETEN	VW	
+LETEN	GM	
+LETEN	BBC	
+LETEN	CNN	
+LETEN	HBO	
+LETEN	MTV	
+LETEN	ESPN	
+LETEN	NFL	
+LETEN	MLB	
+LETEN	UFC	
+LETEN	PSG	
+LETEN	HSBC	
+LETEN	ANZ	
+LETEN	UOB	
+LETEN	DBS	
+LETEN	KFC	
+LETEN	API	
+LETEN	SDK	
+LETEN	CPU	
+LETEN	GPU	
+LETEN	SSD	
+LETEN	HDD	
+LETEN	OS	
+LETEN	SSL	
+LETEN	HTTP	
+LETEN	HTML	
+LETEN	CSS	
+LETEN	SQL	
+LETEN	XML	
+LETEN	DNS	
+LETEN	LAN	
+LETEN	HDMI	
+LETEN	UI	
+LETEN	UX	
+LETEN	QR	
+LETEN	NFC	
+LETEN	VR	
+LETEN	AR	
+LETEN	GPT	
+LETEN	LLM	
+LETEN	OCR	
+LETEN	SMS	
+LETEN	MMS	
+LETEN	CMS	
+LETEN	CRM	
+LETEN	ERP	
+LETEN	GB	
+LETEN	TB	
+LETEN	MB	
+LETEN	KB	
+LETEN	KPI	
+LETEN	OKR	
+LETEN	IPO	
+LETEN	NDA	
+LETEN	MOU	
+LETEN	SME	
+LETEN	CV	
+LETEN	MBA	
+LETEN	ROE	
+LETEN	USD	
+LETEN	EUR	
+LETEN	GBP	
+LETEN	JPY	
+LETEN	CNY	
+LETEN	MC	
+LETEN	VJ	
+LETEN	BTS	
+LETEN	ASMR	
+LETEN	AFK	
+LETEN	GPA	
+LETEN	CBRE	
+LETEN	KOL	
+LETEN	PT	
+LETEN	ATM	
+LETEN	VPN	
+LETEN	CNC	
+LETEN	PCR	
+LETEN	LCD	
+LETEN	RGB	
+LETEN	IPS	
+LETEN	VGA	
+LETEN	FPS	
+LETEN	FTP	
+LETEN	MRI	
+LETEN	CT	
+LETEN	ECG	
+LETEN	EEG	
+LETEN	ICU	
+LETEN	BMI	
+LETEN	IVF	
+LETEN	HPV	
+LETEN	CPI	
+LETEN	FDI	
+LETEN	ODA	
+LETEN	FTA	
+LETEN	ETF	
+LETEN	ROA	
+LETEN	EPS	
+LETEN	ASR	
+LETEN	TTS	
+LETEN	AQI	
+LETEN	CTR	
+LETEN	ROAS	
+LETEN	ML	
+LETEN	DB	
+LETEN	RTX	
+LETEN	MRSA	
+LETEN	ASQ	
+LETEN	LSTM	
+LETEN	RNN	
+LETEN	NLP	
+LETEN	TPU	
+LETEN	SLM	
+LETEN	WER	
+LETEN	CER	
+LETEN	VAE	
+LETEN	MoE	
+LETEN	LGBT	
+LETEN	PE	
+LETEN	DOP	
+LETEN	SOP	
+LETEN	OEM	
+LETEN	ODM	
+LETEN	OT	
+LETVI	VTV	
+LETVI	VTC	
+LETVI	HTV	
+LETVI	EU	
+LETVI	QĐ	
+LETVI	VAT	
+LETVI	ROI	
+BRAND	momo	mô mô
+BRAND	zalo	da lô
+BRAND	zalopay	da lô pay
+BRAND	zalo pay	da lô pay
+BRAND	vinmomo	vyn mô mô
+BRAND	bvbank	bê vê bank
+BRAND	tpbank	tê phê bank
+BRAND	tp bank	tê phê bank
+BRAND	oceanbank	ocean bank
+BRAND	shinhan	sin han
+BRAND	vietcombank	việt com bank
+BRAND	napas	na pát
+BRAND	viettel	việt theo
+BRAND	highlands	highlands
+BRAND	airbnb	air bi en bi
+BRAND	futa	phu ta
+BRAND	vnpay	vê en pay
+BRAND	misa	mi sa
+BRAND	gomo	gô mô
+BRAND	co.opmart	cô óp mart
+BRAND	coopmart	cô óp mart

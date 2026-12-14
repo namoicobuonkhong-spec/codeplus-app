@@ -1,0 +1,57 @@
+name: Dựng app iPhone
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  kiem-tra:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Phiên bản công cụ
+        run: xcodebuild -version && swift --version
+      - name: Biên dịch lõi (macOS)
+        run: swift build --package-path Core -c release --product kiemtra 2>&1 | tail -80
+      - name: So G2P/chuẩn hoá với bản Android
+        run: Core/.build/release/kiemtra g2p App/Resources/nano Tests/fixtures/g2p_cases.tsv
+      - name: Tải mô hình VieNeu Nano
+        run: |
+          mkdir -p mo_hinh
+          for t in config.json constants.npz text_encoder.onnx duration_predictor.onnx codec_decoder.onnx vector_estimator.onnx; do
+            curl -sSL --retry 4 -o "mo_hinh/$t" "https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Nano/resolve/main/$t?download=true"
+          done
+          ls -la mo_hinh
+      - name: Đọc thử thật
+        run: Core/.build/release/kiemtra tts mo_hinh App/Resources/nano am_thanh_thu
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: am-thanh-thu
+          path: am_thanh_thu/
+          if-no-files-found: ignore
+
+  dung-ipa:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Cài XcodeGen
+        run: brew install xcodegen
+      - name: Tạo dự án Xcode
+        run: xcodegen generate
+      - name: Dựng app (không ký)
+        run: |
+          set -o pipefail
+          xcodebuild -project CodeplusAudio.xcodeproj -scheme CodeplusAudio -configuration Release \
+            -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build 2>&1 | grep -E "error|warning: unre|BUILD|\*\*" | tail -80
+      - name: Đóng gói .ipa
+        run: |
+          APP=$(find build/Build/Products/Release-iphoneos -maxdepth 1 -name "*.app" | head -1)
+          mkdir -p Payload && cp -R "$APP" Payload/
+          zip -qry codeplus-audio.ipa Payload
+          ls -la codeplus-audio.ipa
+      - uses: actions/upload-artifact@v4
+        with:
+          name: codeplus-audio-ipa
+          path: codeplus-audio.ipa
