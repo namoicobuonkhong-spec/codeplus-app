@@ -61,17 +61,17 @@ final class UngDung: ObservableObject {
     """
 
     // MARK: thư mục
-    static var thuMucTaiLieu: URL { FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0] }
-    static var thuMucHoTro: URL {
+    nonisolated static var thuMucTaiLieu: URL { FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0] }
+    nonisolated static var thuMucHoTro: URL {
         let u = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
         try? FileManager.default.createDirectory(at: u, withIntermediateDirectories: true)
         return u
     }
-    static var thuMucMoHinh: URL { thuMucHoTro.appendingPathComponent("vieneu_nano", isDirectory: true) }
-    static var thuMucGiongThem: URL { thuMucHoTro.appendingPathComponent("giong_them", isDirectory: true) }
-    static var thuMucKetQua: URL { thuMucTaiLieu.appendingPathComponent("Thuyet minh", isDirectory: true) }
-    static var thuMucTaiNguyen: URL { Bundle.main.resourceURL!.appendingPathComponent("nano", isDirectory: true) }
-    static var thuMucTam: URL { FileManager.default.temporaryDirectory }
+    nonisolated static var thuMucMoHinh: URL { thuMucHoTro.appendingPathComponent("vieneu_nano", isDirectory: true) }
+    nonisolated static var thuMucGiongThem: URL { thuMucHoTro.appendingPathComponent("giong_them", isDirectory: true) }
+    nonisolated static var thuMucKetQua: URL { thuMucTaiLieu.appendingPathComponent("Thuyet minh", isDirectory: true) }
+    nonisolated static var thuMucTaiNguyen: URL { Bundle.main.resourceURL!.appendingPathComponent("nano", isDirectory: true) }
+    nonisolated static var thuMucTam: URL { FileManager.default.temporaryDirectory }
 
     static func docCaiDat() -> CaiDatApp {
         if let d = UserDefaults.standard.data(forKey: "cai_dat"), let c = try? JSONDecoder().decode(CaiDatApp.self, from: d) { return c }

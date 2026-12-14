@@ -13,7 +13,7 @@ let package = Package(
         .binaryTarget(name: "onnxruntime", path: "Vendor/onnxruntime.xcframework"),
         .target(name: "COrt", dependencies: ["onnxruntime"]),
         .target(name: "CodeplusCore", dependencies: ["COrt"],
-                linkerSettings: [.linkedLibrary("c++"), .linkedFramework("Foundation")]),
+                linkerSettings: [.linkedLibrary("c++"), .linkedFramework("Foundation"), .linkedFramework("Network"), .linkedFramework("CoreML")]),
         .executableTarget(name: "KiemTra", dependencies: ["CodeplusCore"]),
     ]
 )
