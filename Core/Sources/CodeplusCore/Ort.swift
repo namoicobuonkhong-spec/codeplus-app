@@ -12,7 +12,7 @@ enum Ort {
 
     static func ck(_ s: OpaquePointer?) throws {
         guard let s = s else { return }
-        let msg = String(cString: api.GetErrorMessage(s))
+        let msg = api.GetErrorMessage(s).map { String(cString: $0) } ?? "lỗi"
         api.ReleaseStatus(s)
         throw LoiTep.hong("ONNX Runtime: " + msg)
     }

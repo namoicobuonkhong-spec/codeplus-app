@@ -60,12 +60,12 @@ public final class VieNeuNano {
         // 1. G2P
         g2p = try G2PViet(tuDien: r.appendingPathComponent("g2p.bin"),
                           tuTiengAnhThongDung: VieNeuNano.docDong(r.appendingPathComponent("top_en.txt")))
-        g2p.napVietTat(VieNeuNano.docDong(r.appendingPathComponent("viet_tat.txt")))
+        g2p.napVietTat(try VieNeuNano.docDong(r.appendingPathComponent("viet_tat.txt")))
         // 2. giọng
         var ds: [Giong] = []
         try VieNeuNano.napGiong(Data(contentsOf: r.appendingPathComponent("giong.bin")), vao: &ds)
         for u in giongThem.sorted(by: { $0.lastPathComponent < $1.lastPathComponent }) {
-            if let du = try? Data(contentsOf: u) { try? VieNeuNano.napGiong(du, vao: &ds) }
+            if let du = try? Data(contentsOf: u) { _ = try? VieNeuNano.napGiong(du, vao: &ds) }
         }
         guard let g0 = ds.first else { throw LoiTep.hong("Không có giọng nào") }
         dsGiong = ds
