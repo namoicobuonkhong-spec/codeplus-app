@@ -22,15 +22,16 @@ public final class G2PViet {
 
     public init(tuDien: URL, tuTiengAnhThongDung: [String]) throws {
         tep = try NSData(contentsOf: tuDien, options: .alwaysMapped)
-        p = tep.bytes.assumingMemoryBound(to: UInt8.self)
-        guard tep.length > 12, p[0] == 0x56, p[1] == 0x4E, p[2] == 0x47, p[3] == 0x31 else {
+        let q = tep.bytes.assumingMemoryBound(to: UInt8.self)
+        p = q
+        guard tep.length > 12, q[0] == 0x56, q[1] == 0x4E, q[2] == 0x47, q[3] == 0x31 else {
             throw LoiTep.hong("Sai định dạng từ điển g2p.bin")
         }
-        func i32(_ o: Int) -> Int {
-            Int(Int32(bitPattern: UInt32(p[o]) | UInt32(p[o + 1]) << 8 | UInt32(p[o + 2]) << 16 | UInt32(p[o + 3]) << 24))
+        func doc32(_ o: Int) -> Int {
+            Int(Int32(bitPattern: UInt32(q[o]) | UInt32(q[o + 1]) << 8 | UInt32(q[o + 2]) << 16 | UInt32(q[o + 3]) << 24))
         }
-        nM = i32(4)
-        nC = i32(8)
+        nM = doc32(4)
+        nC = doc32(8)
         offM = 12
         offC = 12 + 4 * nM
         topEn = Set(tuTiengAnhThongDung)
