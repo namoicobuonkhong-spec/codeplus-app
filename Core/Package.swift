@@ -8,12 +8,12 @@ let package = Package(
         .library(name: "CodeplusCore", targets: ["CodeplusCore"]),
         .executable(name: "kiemtra", targets: ["KiemTra"]),
     ],
-    dependencies: [
-        .package(url: "https://github.com/microsoft/onnxruntime-swift-package-manager", from: "1.20.0"),
-    ],
     targets: [
-        .target(name: "CodeplusCore",
-                dependencies: [.product(name: "onnxruntime", package: "onnxruntime-swift-package-manager")]),
+        // tạo bằng scripts/tai_ort.sh (ONNX Runtime static cho iOS + macOS)
+        .binaryTarget(name: "onnxruntime", path: "Vendor/onnxruntime.xcframework"),
+        .target(name: "COrt", dependencies: ["onnxruntime"]),
+        .target(name: "CodeplusCore", dependencies: ["COrt"],
+                linkerSettings: [.linkedLibrary("c++"), .linkedFramework("Foundation")]),
         .executableTarget(name: "KiemTra", dependencies: ["CodeplusCore"]),
     ]
 )

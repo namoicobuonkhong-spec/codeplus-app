@@ -6,3 +6,5 @@ am_thanh_thu/
 Payload/
 *.ipa
 .DS_Store
+Core/Vendor/
+Core/Sources/COrt/include/onnxruntime_c_api.h

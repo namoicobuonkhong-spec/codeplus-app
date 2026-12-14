@@ -2,7 +2,6 @@
 // codec_decoder) + vòng flow-matching Euler có classifier-free guidance — chép sát VieNeuNano.java
 // (bản Android, vốn chép từ vieneu/v3nano.py). Âm thanh ra 24 kHz.
 import Foundation
-import onnxruntime_objc
 
 public struct Giong {
     public let ten: String
@@ -35,16 +34,15 @@ public final class VieNeuNano {
     static let MAX_CHUNK_S = 15.0
     static let MIN_FRAMES = 2
 
-    let env: ORTEnv
-    let sText: ORTSession, sDur: ORTSession, sVe: ORTSession, sDec: ORTSession
-    let oText: String, oDur: String, oVe: String, oDec: String
+    let env: MoiTruongOrt
+    let sText: PhienOrt, sDur: PhienOrt, sVe: PhienOrt, sDec: PhienOrt
     var vocab: [UInt32: Int64] = [:]
     let bos: Int64, eos: Int64, pad: Int64
     let fps: Double
     let nullSpk: [Float], nullStyle: [Float]
     let styleS: Int, styleC: Int
     var nullCtx: [Float] = []
-    var nullCtxShape: [NSNumber] = []
+    var nullCtxShape: [Int] = []
     public let g2p: G2PViet
     public private(set) var dsGiong: [Giong] = []
     public var giong: Giong
@@ -92,29 +90,17 @@ public final class VieNeuNano {
         styleS = sh[sh.count - 2]
         styleC = sh[sh.count - 1]
         // 4. ONNX Runtime
-        env = try ORTEnv(loggingLevel: .warning)
-        let so = try ORTSessionOptions()
-        try so.setGraphOptimizationLevel(.all)
-        try so.setIntraOpNumThreads(Int32(max(1, min(6, luong))))
-        try? so.addConfigEntry(withKey: "session.intra_op.allow_spinning", value: "0")
-        func mo(_ t: String) throws -> ORTSession {
-            try ORTSession(env: env, modelPath: d.appendingPathComponent(t).path, sessionOptions: so)
-        }
-        sText = try mo("text_encoder.onnx")
-        sDur = try mo("duration_predictor.onnx")
-        sVe = try mo("vector_estimator.onnx")
-        sDec = try mo("codec_decoder.onnx")
-        oText = try sText.outputNames()[0]
-        oDur = try sDur.outputNames()[0]
-        oVe = try sVe.outputNames()[0]
-        oDec = try sDec.outputNames()[0]
+        env = try MoiTruongOrt()
+        let nl = max(1, min(6, luong))
+        sText = try PhienOrt(env, d.appendingPathComponent("text_encoder.onnx").path, luong: nl)
+        sDur = try PhienOrt(env, d.appendingPathComponent("duration_predictor.onnx").path, luong: nl)
+        sVe = try PhienOrt(env, d.appendingPathComponent("vector_estimator.onnx").path, luong: nl)
+        sDec = try PhienOrt(env, d.appendingPathComponent("codec_decoder.onnx").path, luong: nl)
         // ngữ cảnh "không điều kiện"
-        let tIds = try VieNeuNano.taoLong([bos, eos], [1, 2])
-        let tSt = try VieNeuNano.taoFloat(nullStyle, [1, styleS, styleC])
-        let r0 = try sText.run(withInputs: ["ids": tIds, "style": tSt], outputNames: [oText], runOptions: nil)
-        guard let o = r0[oText] else { throw LoiTep.hong("text_encoder không trả kết quả") }
-        nullCtx = try VieNeuNano.layFloat(o)
-        nullCtxShape = try o.tensorTypeAndShapeInfo().shape
+        let o = try sText.chay(["ids": try GiaTriOrt.long([bos, eos], [1, 2]),
+                                "style": try GiaTriOrt.float(nullStyle, [1, styleS, styleC])])
+        nullCtx = try o.mangFloat()
+        nullCtxShape = try o.hinh()
     }
 
     static func docDong(_ u: URL) throws -> [String] {
@@ -196,33 +182,6 @@ public final class VieNeuNano {
         return (ra, hinh)
     }
 
-    // MARK: tensor
-    static func taoFloat(_ v: [Float], _ shape: [Int]) throws -> ORTValue {
-        let d = v.withUnsafeBytes { NSMutableData(bytes: $0.baseAddress!, length: $0.count) }
-        return try ORTValue(tensorData: d, elementType: .float, shape: shape.map { NSNumber(value: $0) })
-    }
-
-    static func taoFloat(_ v: [Float], _ shape: [NSNumber]) throws -> ORTValue {
-        let d = v.withUnsafeBytes { NSMutableData(bytes: $0.baseAddress!, length: $0.count) }
-        return try ORTValue(tensorData: d, elementType: .float, shape: shape)
-    }
-
-    static func taoLong(_ v: [Int64], _ shape: [Int]) throws -> ORTValue {
-        let d = v.withUnsafeBytes { NSMutableData(bytes: $0.baseAddress!, length: $0.count) }
-        return try ORTValue(tensorData: d, elementType: .int64, shape: shape.map { NSNumber(value: $0) })
-    }
-
-    static func taoBool(_ v: [Bool]) throws -> ORTValue {
-        let b: [UInt8] = v.map { $0 ? 1 : 0 }
-        let d = b.withUnsafeBytes { NSMutableData(bytes: $0.baseAddress!, length: $0.count) }
-        return try ORTValue(tensorData: d, elementType: .bool, shape: [1, NSNumber(value: v.count)])
-    }
-
-    static func layFloat(_ t: ORTValue) throws -> [Float] {
-        let d = try t.tensorData() as Data
-        return d.withUnsafeBytes { Array($0.bindMemory(to: Float.self)) }
-    }
-
     // MARK: đọc
     public var tanSo: Int { VieNeuNano.TAN_SO }
 
@@ -299,20 +258,18 @@ public final class VieNeuNano {
         let mask = ids.map { $0 != pad }
         let nullMask = [bos != pad, eos != pad]
 
-        let tIds = try VieNeuNano.taoLong(ids, [1, L])
-        let tStyle = try VieNeuNano.taoFloat(g.style, [1, styleS, styleC])
-        let tSpk = try VieNeuNano.taoFloat(g.spk, [1, 192])
-        let tMask = try VieNeuNano.taoBool(mask)
-        let tNullCtx = try VieNeuNano.taoFloat(nullCtx, nullCtxShape)
-        let tNullMask = try VieNeuNano.taoBool(nullMask)
-        let tNullSpk = try VieNeuNano.taoFloat(nullSpk, [1, 192])
-        let tNullStyle = try VieNeuNano.taoFloat(nullStyle, [1, styleS, styleC])
+        let tIds = try GiaTriOrt.long(ids, [1, L])
+        let tStyle = try GiaTriOrt.float(g.style, [1, styleS, styleC])
+        let tSpk = try GiaTriOrt.float(g.spk, [1, 192])
+        let tMask = try GiaTriOrt.bool(mask)
+        let tNullCtx = try GiaTriOrt.float(nullCtx, nullCtxShape)
+        let tNullMask = try GiaTriOrt.bool(nullMask)
+        let tNullSpk = try GiaTriOrt.float(nullSpk, [1, 192])
+        let tNullStyle = try GiaTriOrt.float(nullStyle, [1, styleS, styleC])
 
-        guard let ctx = try sText.run(withInputs: ["ids": tIds, "style": tStyle], outputNames: [oText], runOptions: nil)[oText]
-        else { throw LoiTep.hong("text_encoder lỗi") }
-        guard let rd = try sDur.run(withInputs: ["ctx": ctx, "ctx_mask": tMask, "spk": tSpk], outputNames: [oDur],
-                                    runOptions: nil)[oDur] else { throw LoiTep.hong("duration_predictor lỗi") }
-        let logS = Double(try VieNeuNano.layFloat(rd)[0])
+        let ctx = try sText.chay(["ids": tIds, "style": tStyle])
+        let rd = try sDur.chay(["ctx": ctx, "ctx_mask": tMask, "spk": tSpk])
+        let logS = Double(try rd.mangFloat()[0])
         let secs = min(exp(logS) / max(tocDo, 1e-3), VieNeuNano.MAX_CHUNK_S)
         let T = max(VieNeuNano.MIN_FRAMES, Int((secs * fps).rounded()))
 
@@ -330,25 +287,19 @@ public final class VieNeuNano {
         let xs = [1, D, T]
         let cfg = Float(t.cfg)
         for i in 0..<n {
-            let tx = try VieNeuNano.taoFloat(x, xs)
-            let tt = try VieNeuNano.taoFloat([Float(tg[i])], [1])
-            guard let rv = try sVe.run(withInputs: ["x": tx, "t": tt, "ctx": ctx, "ctx_mask": tMask, "spk": tSpk, "style": tStyle],
-                                       outputNames: [oVe], runOptions: nil)[oVe] else { throw LoiTep.hong("vector_estimator lỗi") }
-            var v = try VieNeuNano.layFloat(rv)
+            let tx = try GiaTriOrt.float(x, xs)
+            let tt = try GiaTriOrt.float([Float(tg[i])], [1])
+            var v = try sVe.chay(["x": tx, "t": tt, "ctx": ctx, "ctx_mask": tMask, "spk": tSpk, "style": tStyle]).mangFloat()
             if cfg > 0 {
-                guard let ru = try sVe.run(withInputs: ["x": tx, "t": tt, "ctx": tNullCtx, "ctx_mask": tNullMask,
-                                                       "spk": tNullSpk, "style": tNullStyle],
-                                           outputNames: [oVe], runOptions: nil)[oVe] else { throw LoiTep.hong("vector_estimator lỗi") }
-                let vu = try VieNeuNano.layFloat(ru)
+                let vu = try sVe.chay(["x": tx, "t": tt, "ctx": tNullCtx, "ctx_mask": tNullMask,
+                                       "spk": tNullSpk, "style": tNullStyle]).mangFloat()
                 for k in 0..<v.count { v[k] = vu[k] + cfg * (v[k] - vu[k]) }
             }
             let dt = Float(tg[i + 1] - tg[i])
             for k in 0..<x.count { x[k] += dt * v[k] }
         }
-        let tx = try VieNeuNano.taoFloat(x, xs)
-        guard let rw = try sDec.run(withInputs: ["x": tx], outputNames: [oDec], runOptions: nil)[oDec]
-        else { throw LoiTep.hong("codec_decoder lỗi") }
-        var wav = try VieNeuNano.layFloat(rw)
+        let rw = try sDec.chay(["x": try GiaTriOrt.float(x, xs)])
+        var wav = try rw.mangFloat()
         for i in 0..<wav.count { wav[i] = max(-1, min(1, wav[i])) }
         return VieNeuNano.catLangVaFade(wav, VieNeuNano.TAN_SO)
     }

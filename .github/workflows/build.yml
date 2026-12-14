@@ -11,8 +11,10 @@ jobs:
       - uses: actions/checkout@v4
       - name: Phiên bản công cụ
         run: xcodebuild -version && swift --version
+      - name: Tải ONNX Runtime (iOS + macOS)
+        run: scripts/tai_ort.sh
       - name: Biên dịch lõi (macOS)
-        run: swift build --package-path Core -c release --product kiemtra 2>&1 | tail -80
+        run: set -o pipefail; swift build --package-path Core -c release --product kiemtra 2>&1 | grep -vE '^\\[[0-9]+/' | tail -80
       - name: So G2P/chuẩn hoá với bản Android
         run: Core/.build/release/kiemtra g2p App/Resources/nano Tests/fixtures/g2p_cases.tsv
       - name: Tải mô hình VieNeu Nano
@@ -35,6 +37,8 @@ jobs:
     runs-on: macos-15
     steps:
       - uses: actions/checkout@v4
+      - name: Tải ONNX Runtime (iOS + macOS)
+        run: scripts/tai_ort.sh
       - name: Cài XcodeGen
         run: brew install xcodegen
       - name: Tạo dự án Xcode
