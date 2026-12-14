@@ -17,6 +17,7 @@ while IFS= read -r f; do ARGS+=(-framework "$f"); done < <(find "$T/ios" "$T/mac
 echo "Ghép: ${ARGS[*]}"
 mkdir -p "$D/Core/Vendor"
 xcodebuild -create-xcframework "${ARGS[@]}" -output "$OUT"
-H=$(find "$T/macos" -name onnxruntime_c_api.h | head -1)
-cp "$H" "$D/Core/Sources/COrt/include/onnxruntime_c_api.h"
+H=$(dirname "$(find "$T/macos" -name onnxruntime_c_api.h | head -1)")
+ls "$H"
+for f in "$H"/*.h; do cp "$f" "$D/Core/Sources/COrt/include/"; done
 ls "$OUT"

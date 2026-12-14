@@ -7,4 +7,6 @@ Payload/
 *.ipa
 .DS_Store
 Core/Vendor/
-Core/Sources/COrt/include/onnxruntime_c_api.h
+Core/Sources/COrt/include/onnxruntime*.h
+Core/Sources/COrt/include/cpu_provider_factory.h
+Core/Sources/COrt/include/*provider*.h
