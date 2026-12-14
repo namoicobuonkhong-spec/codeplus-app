@@ -5,9 +5,10 @@ jobs:
     runs-on: macos-15
     steps:
       - run: |
-          git ls-remote https://github.com/microsoft/onnxruntime-swift-package-manager | tail -5 || true
-          git ls-remote --tags https://github.com/microsoft/onnxruntime | grep -E "v1\.(2[0-9])\.[0-9]+$" | tail -8 || true
-          for v in 1.20.0 1.21.0 1.22.0 1.23.0; do
-            echo "== $v"; curl -sIL "https://download.onnxruntime.ai/pod-archive-onnxruntime-c-$v.zip" | grep -iE "^HTTP|content-length" | tail -2
+          for t in v1.29.1 v1.28.3 v1.24.4; do
+            echo "== release $t"
+            curl -s -H "Authorization: Bearer ${{ github.token }}" https://api.github.com/repos/microsoft/onnxruntime/releases/tags/$t | python3 -c "import json,sys;d=json.load(sys.stdin);[print(a['name'],a['size'],a['browser_download_url']) for a in d.get('assets',[])]" || true
           done
-          curl -sL -o c.zip "https://download.onnxruntime.ai/pod-archive-onnxruntime-c-1.20.0.zip" && unzip -l c.zip | head -40
+          curl -s -o /dev/null -w "%{http_code} pkg\n" https://raw.githubusercontent.com/microsoft/onnxruntime/v1.29.1/Package.swift || true
+          curl -s https://raw.githubusercontent.com/microsoft/onnxruntime/v1.29.1/Package.swift | head -120 || true
+          curl -sv -o /dev/null https://download.onnxruntime.ai/ 2>&1 | grep -iE "SSL|HTTP/|subject|expire" | head || true
