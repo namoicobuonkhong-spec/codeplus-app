@@ -5,13 +5,11 @@ jobs:
     runs-on: macos-15
     steps:
       - run: |
-          curl -s -H "Authorization: Bearer ${{ github.token }}" "https://api.github.com/repos/k2-fsa/sherpa-onnx/releases?per_page=3" | python3 -c "
+          curl -s -H "Authorization: Bearer ${{ github.token }}" "https://api.github.com/repos/csukuangfj/onnxruntime-libs/releases?per_page=100" | python3 -c "
           import json,sys
           for r in json.load(sys.stdin):
-              print('==',r['tag_name'])
               for a in r['assets']:
                   n=a['name']
-                  if 'ios' in n.lower() or 'xcframework' in n.lower() or 'macos' in n.lower() or 'osx' in n.lower(): print(n,a['size'],a['browser_download_url'])
-          "
-          U=$(curl -s -H "Authorization: Bearer ${{ github.token }}" "https://api.github.com/repos/k2-fsa/sherpa-onnx/releases/latest" | python3 -c "import json,sys;d=json.load(sys.stdin);print([a['browser_download_url'] for a in d['assets'] if a['name'].endswith('-ios.tar.bz2')][0])")
-          echo "URL $U"; curl -sL -o ios.tar.bz2 "$U"; tar tjf ios.tar.bz2 | grep -iE "onnxruntime|\.h$|Info.plist|\.a$" | head -60
+                  if 'xcframework' in n or 'ios' in n.lower(): print(r['tag_name'],n,a['size'],a['browser_download_url'])
+          " | sort -V | tail -15
+          curl -s https://raw.githubusercontent.com/k2-fsa/sherpa-onnx/master/build-ios.sh | grep -n -iE "onnxruntime.*(url|http|version|xcframework)" | head -20
