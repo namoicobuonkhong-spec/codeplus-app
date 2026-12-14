@@ -1,0 +1,13 @@
+name: Chẩn đoán ORT
+on: [push]
+jobs:
+  chan-doan:
+    runs-on: macos-15
+    steps:
+      - run: |
+          git ls-remote https://github.com/microsoft/onnxruntime-swift-package-manager | tail -5 || true
+          git ls-remote --tags https://github.com/microsoft/onnxruntime | grep -E "v1\.(2[0-9])\.[0-9]+$" | tail -8 || true
+          for v in 1.20.0 1.21.0 1.22.0 1.23.0; do
+            echo "== $v"; curl -sIL "https://download.onnxruntime.ai/pod-archive-onnxruntime-c-$v.zip" | grep -iE "^HTTP|content-length" | tail -2
+          done
+          curl -sL -o c.zip "https://download.onnxruntime.ai/pod-archive-onnxruntime-c-1.20.0.zip" && unzip -l c.zip | head -40
